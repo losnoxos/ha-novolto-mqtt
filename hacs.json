@@ -1,5 +1,7 @@
 {
   "name": "Novolto MQTT",
   "render_readme": true,
+  "zip_release": true,
+  "filename": "novolto_mqtt.zip",
   "homeassistant": "2024.12.0"
 }

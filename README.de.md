@@ -1,5 +1,12 @@
 # Novolto MQTT
 
+[![Release](https://img.shields.io/github/v/release/losnoxos/ha-novolto-mqtt)](https://github.com/losnoxos/ha-novolto-mqtt/releases/latest)
+[![Downloads insgesamt](https://img.shields.io/github/downloads/losnoxos/ha-novolto-mqtt/total)](https://github.com/losnoxos/ha-novolto-mqtt/releases)
+[![Downloads der aktuellen Version](https://img.shields.io/github/downloads/losnoxos/ha-novolto-mqtt/latest/total)](https://github.com/losnoxos/ha-novolto-mqtt/releases/latest)
+[![Validate](https://github.com/losnoxos/ha-novolto-mqtt/actions/workflows/validate.yml/badge.svg?branch=master)](https://github.com/losnoxos/ha-novolto-mqtt/actions/workflows/validate.yml)
+
+Die Downloadzahlen erfassen ab v0.6.2 auch Updates und wiederholte Downloads.
+
 *[English version](README.md)*
 
 Home-Assistant-Integration für den Novolto-Heizstab (P2300/P3000). Der

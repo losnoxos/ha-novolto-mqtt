@@ -45,3 +45,49 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: pip install -r ${{ matrix.requirements }}
       - run: pytest
+
+  release:
+    needs: [hassfest, hacs, tests]
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/v'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish the validated integration ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          version=$(jq -er '.version' custom_components/novolto_mqtt/manifest.json)
+          tag="v$version"
+          if [[ "$GITHUB_REF_TYPE" == branch ]]; then
+            # Only v0.6.2 is released directly from master. Later releases use tags.
+            [[ "$tag" == v0.6.2 ]] || exit 0
+            head=$(gh api "repos/$GITHUB_REPOSITORY/commits/master" --jq .sha)
+            [[ "$head" == "$GITHUB_SHA" ]] || exit 0
+          elif [[ "$GITHUB_REF_NAME" != "$tag" ]]; then
+            echo "::error::Release tag must match the manifest version ($tag)"
+            exit 1
+          fi
+          releases=$(gh release list --limit 100 --json tagName --jq '.[].tagName')
+          if grep -Fxq "$tag" <<< "$releases"; then
+            echo "Release $tag already exists"
+            exit 0
+          fi
+          if [[ "$GITHUB_REF_TYPE" == branch ]]; then
+            refs=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$tag" --jq '.[].ref')
+            if grep -Fxq "refs/tags/$tag" <<< "$refs"; then
+              echo "::error::Tag $tag already exists. Check its commit before publishing."
+              exit 1
+            fi
+          fi
+          archive=$(jq -er '.filename' hacs.json)
+          git archive --format=zip -o "$archive" "$GITHUB_SHA:custom_components/novolto_mqtt"
+          unzip -t "$archive"
+          unzip -p "$archive" manifest.json | jq -e --arg v "$version" '.version == $v'
+          awk -v heading="[$version]" '/^## / {print_section = ($2 == heading); next} print_section' CHANGELOG.md > notes.md
+          test -s notes.md
+          gh release create "$tag" "$archive" --target "$GITHUB_SHA" --title "$tag" --notes-file notes.md

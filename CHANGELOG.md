@@ -3,6 +3,17 @@
 All notable changes to this project are documented here. Format based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.6.2] - 2026-12-29
+
+### Added
+- HACS now downloads the integration as `novolto_mqtt.zip` from GitHub
+  Releases. Both READMEs show total and latest release downloads starting
+  with v0.6.2. Updates and repeat downloads count too.
+
+### Fixed
+- Pin habluetooth to 7.1.2 in the Home Assistant 2026.10.1 test environment
+  so the test plugin can still patch `recover_adapter`.
+
 ## [0.6.1] - 2026-10-18
 
 ### Fixed

@@ -1,5 +1,12 @@
 # Novolto MQTT
 
+[![Release](https://img.shields.io/github/v/release/losnoxos/ha-novolto-mqtt)](https://github.com/losnoxos/ha-novolto-mqtt/releases/latest)
+[![Total downloads](https://img.shields.io/github/downloads/losnoxos/ha-novolto-mqtt/total)](https://github.com/losnoxos/ha-novolto-mqtt/releases)
+[![Latest release downloads](https://img.shields.io/github/downloads/losnoxos/ha-novolto-mqtt/latest/total)](https://github.com/losnoxos/ha-novolto-mqtt/releases/latest)
+[![Validate](https://github.com/losnoxos/ha-novolto-mqtt/actions/workflows/validate.yml/badge.svg?branch=master)](https://github.com/losnoxos/ha-novolto-mqtt/actions/workflows/validate.yml)
+
+Download counts start with v0.6.2 and include updates and repeat downloads.
+
 *[Deutsche Version](README.de.md)*
 
 Home Assistant integration for the Novolto heating rod (P2300/P3000). The
