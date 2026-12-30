@@ -1,5 +1,11 @@
 # Novolto MQTT
 
+## ⚠️ For heating rods with the old firmware only
+
+This integration **only works with the old Novolto firmware**.
+If your heating rod already runs the new firmware, please skip this installation.
+We will develop a separate adapter for the new firmware.
+
 [![Release](https://img.shields.io/github/v/release/losnoxos/ha-novolto-mqtt)](https://github.com/losnoxos/ha-novolto-mqtt/releases/latest)
 [![Total downloads](https://img.shields.io/github/downloads/losnoxos/ha-novolto-mqtt/total)](https://github.com/losnoxos/ha-novolto-mqtt/releases)
 [![Latest release downloads](https://img.shields.io/github/downloads/losnoxos/ha-novolto-mqtt/latest/total)](https://github.com/losnoxos/ha-novolto-mqtt/releases/latest)

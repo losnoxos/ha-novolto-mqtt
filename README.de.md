@@ -1,5 +1,11 @@
 # Novolto MQTT
 
+## ⚠️ Nur für Heizstäbe mit alter Firmware
+
+Diese Integration funktioniert **nur mit der alten Novolto-Firmware**.
+Wenn dein Heizstab bereits die neue Firmware hat, installiere diese Integration bitte nicht.
+Für die neue Firmware werden wir einen separaten Adapter entwickeln.
+
 [![Release](https://img.shields.io/github/v/release/losnoxos/ha-novolto-mqtt)](https://github.com/losnoxos/ha-novolto-mqtt/releases/latest)
 [![Downloads insgesamt](https://img.shields.io/github/downloads/losnoxos/ha-novolto-mqtt/total)](https://github.com/losnoxos/ha-novolto-mqtt/releases)
 [![Downloads der aktuellen Version](https://img.shields.io/github/downloads/losnoxos/ha-novolto-mqtt/latest/total)](https://github.com/losnoxos/ha-novolto-mqtt/releases/latest)
